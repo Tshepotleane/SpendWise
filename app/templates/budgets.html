@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {% if editing %}Edit Budget{% else %}Create Budget{% endif %} | SpendWise
+{% endblock %}
+
+{% block content %}
+
+<section class="form-page">
+
+    <div class="form-page-heading">
+
+        <a href="{{ url_for('main.budgets') }}" class="back-link">
+            ← Back to Budgets
+        </a>
+
+        <span class="eyebrow">BUDGET PLANNING</span>
+
+        <h1>
+            {% if editing %}
+                Update Budget.
+            {% else %}
+                Set Your Budget.
+            {% endif %}
+        </h1>
+
+        <p>Give your money a purpose before you spend it.</p>
+
+    </div>
+
+
+    <div class="transaction-form-card">
+
+        <form method="POST">
+
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+
+                {{ form.category_id.label }}
+
+                {{ form.category_id() }}
+
+                {% for error in form.category_id.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                {{ form.amount.label }}
+
+                {{ form.amount(
+                    placeholder="3000.00",
+                    step="0.01",
+                    min="0.01"
+                ) }}
+
+                {% for error in form.amount.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                {{ form.month.label }}
+
+                {{ form.month(
+                    min="1",
+                    max="12",
+                    placeholder="12"
+                ) }}
+
+                {% for error in form.month.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                {{ form.year.label }}
+
+                {{ form.year(
+                    min="2020",
+                    max="2100",
+                    placeholder="2026"
+                ) }}
+
+                {% for error in form.year.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+
+            {{ form.submit(
+                class="primary-button",
+                value="Update Budget" if editing else "Create Budget"
+            ) }}
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

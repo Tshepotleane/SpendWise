@@ -1,0 +1,186 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SpendWise{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+
+    <div>
+        <span class="eyebrow">FINANCIAL OVERVIEW</span>
+
+        <h1>Welcome back, <span>{{ user.username }}.</span></h1>
+
+        <p>Here's what's happening with your money.</p>
+    </div>
+
+    <a href="{{ url_for('main.add_transaction') }}"
+       class="primary-link">
+        + Add Transaction
+    </a>
+
+</section>
+
+
+<!-- BALANCE CARD -->
+
+<section class="balance-card">
+
+    <div>
+        <span class="card-label">TOTAL BALANCE</span>
+
+        <h2>R {{ "{:,.2f}".format(balance) }}</h2>
+
+        <p>Your income minus your expenses</p>
+    </div>
+
+    <div class="balance-symbol">R</div>
+
+</section>
+
+
+<!-- FINANCIAL SUMMARY -->
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+
+        <span class="stat-label">TOTAL INCOME</span>
+
+        <h2 class="income-text">
+            + R {{ "{:,.2f}".format(total_income) }}
+        </h2>
+
+        <p>All recorded income</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span class="stat-label">TOTAL EXPENSES</span>
+
+        <h2 class="expense-text">
+            - R {{ "{:,.2f}".format(total_expenses) }}
+        </h2>
+
+        <p>All recorded expenses</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span class="stat-label">MONTHLY INCOME</span>
+
+        <h2 class="income-text">
+            R {{ "{:,.2f}".format(monthly_income) }}
+        </h2>
+
+        <p>This month</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span class="stat-label">MONTHLY EXPENSES</span>
+
+        <h2 class="expense-text">
+            R {{ "{:,.2f}".format(monthly_expenses) }}
+        </h2>
+
+        <p>This month</p>
+
+    </div>
+
+</section>
+
+
+<!-- RECENT TRANSACTIONS -->
+
+<section class="transactions-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">ACTIVITY</span>
+            <h2>Recent Transactions</h2>
+        </div>
+
+        <a href="{{ url_for('main.transactions') }}">
+            View All →
+        </a>
+
+    </div>
+
+
+    {% if recent_transactions %}
+
+        <div class="transaction-list">
+
+            {% for transaction in recent_transactions %}
+
+                <div class="transaction-row">
+
+                    <div class="transaction-info">
+
+                        <div class="transaction-icon">
+                            {{ transaction.description[0]|upper }}
+                        </div>
+
+                        <div>
+                            <h3>{{ transaction.description }}</h3>
+
+                            <p>
+                                {{ transaction.category.name if transaction.category else "Uncategorised" }}
+                                ·
+                                {{ transaction.transaction_date.strftime("%d %b %Y") }}
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <span class="{% if transaction.transaction_type == 'income' %}income-text{% else %}expense-text{% endif %}">
+
+                        {% if transaction.transaction_type == "income" %}
+                            +
+                        {% else %}
+                            -
+                        {% endif %}
+
+                        R {{ "{:,.2f}".format(transaction.amount) }}
+
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div class="placeholder-icon">R</div>
+
+            <h3>No transactions yet</h3>
+
+            <p>Start tracking your money by adding your first transaction.</p>
+
+            <a href="{{ url_for('main.add_transaction') }}"
+               class="primary-link">
+                Add Your First Transaction
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
+
